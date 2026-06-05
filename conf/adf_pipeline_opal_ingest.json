@@ -1,0 +1,29 @@
+{
+  "name": "PL_Opal_Ingest_And_Transform",
+  "properties": {
+    "description": "ADF pipeline: land raw Opal taps to ADLS, then trigger the Databricks medallion job.",
+    "activities": [
+      {
+        "name": "Copy_Opal_Source_To_Raw",
+        "type": "Copy",
+        "inputs": [{ "referenceName": "DS_Opal_Source_Csv", "type": "DatasetReference" }],
+        "outputs": [{ "referenceName": "DS_ADLS_Raw_Opal", "type": "DatasetReference" }],
+        "typeProperties": {
+          "source": { "type": "DelimitedTextSource" },
+          "sink":   { "type": "DelimitedTextSink" }
+        }
+      },
+      {
+        "name": "Run_Databricks_Medallion_Job",
+        "type": "DatabricksNotebook",
+        "dependsOn": [{ "activity": "Copy_Opal_Source_To_Raw", "dependencyConditions": ["Succeeded"] }],
+        "linkedServiceName": { "referenceName": "LS_AzureDatabricks", "type": "LinkedServiceReference" },
+        "typeProperties": {
+          "notebookPath": "/Repos/opal/notebooks/01_bronze_ingest",
+          "baseParameters": { "lake_root": "@pipeline().globalParameters.lakeRoot" }
+        }
+      }
+    ],
+    "annotations": ["opal", "medallion", "transport"]
+  }
+}

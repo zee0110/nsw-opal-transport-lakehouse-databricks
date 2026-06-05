@@ -1,0 +1,31 @@
+station_id,station_name,mode,line,lat,lon,region
+ST001,Central,Train,T1 / Multiple,-33.883,151.206,Sydney City
+ST002,Town Hall,Train,T1 / Multiple,-33.8731,151.2069,Sydney City
+ST003,Wynyard,Train,T1 / Multiple,-33.8657,151.2058,Sydney City
+ST004,Parramatta,Train,T1 Western,-33.817,151.005,Greater West
+ST005,Strathfield,Train,T1 / T9,-33.8716,151.0938,Inner West
+ST006,Chatswood,Train,T1 North Shore,-33.7969,151.1803,North Shore
+ST007,Hornsby,Train,T1 / T9,-33.7028,151.099,North Shore
+ST008,Blacktown,Train,T1 Western,-33.7688,150.9063,Greater West
+ST009,Penrith,Train,T1 Western,-33.751,150.694,Greater West
+ST010,Liverpool,Train,T2 / T3,-33.92,150.923,South West
+ST011,Bondi Junction,Train,T4 Eastern,-33.8917,151.2486,Eastern Suburbs
+ST012,Hurstville,Train,T4 Illawarra,-33.9676,151.102,Southern
+ST013,Sydenham,Train,T3 / T4,-33.9156,151.167,Inner West
+ST014,Epping,Train,T9 / Metro,-33.7727,151.0817,North Shore
+ST015,Gosford,Train,Central Coast,-33.427,151.342,Central Coast
+M001,Tallawong,Metro,Metro NW,-33.692,150.906,Greater West
+M002,Macquarie Park,Metro,Metro NW,-33.778,151.128,North Shore
+M003,North Sydney (Metro),Metro,Metro City,-33.84,151.207,North Shore
+M004,Martin Place (Metro),Metro,Metro City,-33.868,151.211,Sydney City
+B001,QVB Stop,Bus,Bus,-33.8718,151.2069,Sydney City
+B002,Railway Square,Bus,Bus,-33.8836,151.203,Sydney City
+B003,Bondi Beach,Bus,Bus,-33.8908,151.2743,Eastern Suburbs
+B004,Manly Wharf (Bus),Bus,Bus,-33.799,151.285,Northern Beaches
+B005,Macquarie Centre,Bus,Bus,-33.777,151.127,North Shore
+F001,Circular Quay,Ferry,Ferry,-33.861,151.211,Sydney City
+F002,Manly Wharf,Ferry,F1 Manly,-33.8,151.284,Northern Beaches
+F003,Parramatta Wharf,Ferry,F3 Parramatta,-33.82,151.01,Greater West
+L001,Central (LR),Light Rail,L2 / L3,-33.8835,151.205,Sydney City
+L002,Randwick (LR),Light Rail,L2,-33.914,151.241,Eastern Suburbs
+L003,Dulwich Hill (LR),Light Rail,L1,-33.904,151.139,Inner West

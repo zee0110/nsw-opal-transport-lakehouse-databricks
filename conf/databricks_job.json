@@ -1,0 +1,26 @@
+{
+  "name": "opal-lakehouse-medallion",
+  "schedule": { "quartz_cron_expression": "0 0 4 * * ?", "timezone_id": "Australia/Sydney", "pause_status": "UNPAUSED" },
+  "job_clusters": [
+    {
+      "job_cluster_key": "opal_cluster",
+      "new_cluster": {
+        "spark_version": "15.4.x-scala2.12",
+        "node_type_id": "Standard_DS3_v2",
+        "autoscale": { "min_workers": 2, "max_workers": 6 },
+        "azure_attributes": { "availability": "ON_DEMAND_AZURE" },
+        "spark_conf": { "spark.sql.session.timeZone": "Australia/Sydney" }
+      }
+    }
+  ],
+  "tasks": [
+    { "task_key": "bronze", "job_cluster_key": "opal_cluster",
+      "notebook_task": { "notebook_path": "/Repos/opal/notebooks/01_bronze_ingest" } },
+    { "task_key": "silver", "depends_on": [{ "task_key": "bronze" }], "job_cluster_key": "opal_cluster",
+      "notebook_task": { "notebook_path": "/Repos/opal/notebooks/02_silver_transform" } },
+    { "task_key": "gold", "depends_on": [{ "task_key": "silver" }], "job_cluster_key": "opal_cluster",
+      "notebook_task": { "notebook_path": "/Repos/opal/notebooks/03_gold_aggregate" } }
+  ],
+  "max_concurrent_runs": 1,
+  "email_notifications": { "on_failure": ["data-eng-team@example.nsw.gov.au"] }
+}

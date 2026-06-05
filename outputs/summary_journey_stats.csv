@@ -1,0 +1,6 @@
+mode,journeys,avg_duration_min,avg_fare_aud,total_revenue_aud
+Train,75144,27.5,5.16,372383.0
+Metro,14810,27.5,4.51,64282.0
+Bus,14608,27.4,3.21,44931.0
+Ferry,12294,27.4,7.21,85179.0
+Light Rail,7807,27.5,2.81,21174.0
